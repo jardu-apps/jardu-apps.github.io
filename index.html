@@ -44,8 +44,8 @@
 
       <div class="project-grid">
         <article class="project-card">
-          <button class="project-image image-flappy" type="button" data-project="flappy" aria-label="Open Flappy Cat project preview">
-            <span class="image-open">VIEW PROJECT <span>↗</span></span>
+          <button class="project-image image-flappy" type="button" data-project="flappy" aria-label="Open Flappy Cat visual gallery">
+            <span class="image-open">VIEW GALLERY <span>↗</span></span>
           </button>
           <div class="project-info">
             <div class="project-meta"><span>01 / GAME</span><span class="status status-live">AVAILABLE</span></div>
@@ -56,8 +56,8 @@
         </article>
 
         <article class="project-card">
-          <button class="project-image image-nixie" type="button" data-project="nixie" aria-label="Open Nixie Clock project preview">
-            <span class="image-open">VIEW PROJECT <span>↗</span></span>
+          <button class="project-image image-nixie" type="button" data-project="nixie" aria-label="Open Nixie Clock visual gallery">
+            <span class="image-open">VIEW GALLERY <span>↗</span></span>
           </button>
           <div class="project-info">
             <div class="project-meta"><span>02 / APP</span><span class="status status-progress">IN DEVELOPMENT</span></div>
@@ -68,8 +68,8 @@
         </article>
 
         <article class="project-card">
-          <button class="project-image image-iskra" type="button" data-project="iskra" aria-label="Open Iskra motivation app preview">
-            <span class="image-open">VIEW PROJECT <span>↗</span></span>
+          <button class="project-image image-iskra" type="button" data-project="iskra" aria-label="Open Iskra visual gallery">
+            <span class="image-open">VIEW GALLERY <span>↗</span></span>
           </button>
           <div class="project-info">
             <div class="project-meta"><span>03 / MOTIVATION APP</span><span class="status status-progress">IN DEVELOPMENT</span></div>
@@ -80,8 +80,8 @@
         </article>
 
         <article class="project-card">
-          <button class="project-image image-yorkie" type="button" data-project="yorkie" aria-label="Open Yorkie Catch project preview">
-            <span class="image-open">VIEW PROJECT <span>↗</span></span>
+          <button class="project-image image-yorkie" type="button" data-project="yorkie" aria-label="Open Yorkie Catch visual gallery">
+            <span class="image-open">VIEW GALLERY <span>↗</span></span>
           </button>
           <div class="project-info">
             <div class="project-meta"><span>04 / GAME</span><span class="status status-progress">IN DEVELOPMENT</span></div>
@@ -129,7 +129,12 @@
   <dialog class="project-dialog" id="project-dialog" aria-label="Project preview">
     <div class="dialog-shell">
       <div class="dialog-header"><span class="dialog-kicker">PROJECT PREVIEW</span><button class="dialog-close" type="button" aria-label="Close preview">×</button></div>
-      <div class="dialog-image" id="dialog-image" role="img"></div>
+      <div class="gallery-frame">
+        <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous visual">‹</button>
+        <div class="dialog-image" id="dialog-image" role="img"></div>
+        <button class="gallery-arrow gallery-next" type="button" aria-label="Next visual">›</button>
+      </div>
+      <div class="gallery-meta"><span id="gallery-caption"></span><span id="gallery-counter">01 / 02</span></div>
       <div class="dialog-footer"><div><p class="dialog-category" id="dialog-category"></p><h3 id="dialog-title"></h3><p class="dialog-description" id="dialog-description"></p></div><a class="dialog-action" id="dialog-action" href="#" target="_blank" rel="noopener noreferrer" hidden>Google Play <span>↗</span></a></div>
       <p class="dialog-note" id="dialog-note"></p>
     </div>
