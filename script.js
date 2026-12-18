@@ -1,1 +1,51 @@
-const menuButton=document.querySelector('.menu-toggle');const navigation=document.querySelector('.navigation');if(menuButton&&navigation){menuButton.addEventListener('click',()=>{const open=navigation.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation')});navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navigation.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation')}))}document.getElementById('year').textContent=new Date().getFullYear();const projectData={flappy:{title:'Flappy Cat',category:'GAME · AVAILABLE ON GOOGLE PLAY',description:'A colourful arcade adventure built around flying, dodging obstacles and collecting cats.',imageClass:'image-flappy',note:'Launch artwork. Tap the Google Play link to view the released game.',action:'https://play.google.com/store/apps/details?id=com.JarDu.flappycat'},nixie:{title:'Nixie Clock & Music',category:'APP · IN DEVELOPMENT',description:'A vintage-inspired Nixie clock with a local music player for your personal music library.',imageClass:'image-nixie',note:'Visual preview of the Nixie clock artwork. The current app uses local music playback.',action:null},iskra:{title:'Iskra',category:'MOTIVATION APP · IN DEVELOPMENT',description:'Myšlienka na každý deň — daily motivation, categories, favourite thoughts and short reflections.',imageClass:'image-iskra',note:'App concept preview. Current production screenshots will be added when available.',action:null},yorkie:{title:'Yorkie Catch',category:'GAME · IN DEVELOPMENT',description:'A retro arcade game featuring a Yorkshire terrier and quick, playful catching gameplay.',imageClass:'image-yorkie',note:'Game concept preview. More in-game screenshots will be added as development progresses.',action:null}};const dialog=document.getElementById('project-dialog');const dialogImage=document.getElementById('dialog-image');document.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{const project=projectData[button.dataset.project];if(!project)return;dialogImage.className='dialog-image '+project.imageClass;dialogImage.setAttribute('aria-label',project.title+' project visual preview');document.getElementById('dialog-category').textContent=project.category;document.getElementById('dialog-title').textContent=project.title;document.getElementById('dialog-description').textContent=project.description;document.getElementById('dialog-note').textContent=project.note;const action=document.getElementById('dialog-action');if(project.action){action.href=project.action;action.hidden=false}else{action.hidden=true;action.removeAttribute('href')}dialog.showModal()}));document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
+// Live Nixie clock: shows the visitor's local time. Nothing is stored or sent.
+(() => {
+  const DIGITS = [
+    'M20 5C10 5 6 18 6 35S10 65 20 65 34 52 34 35 30 5 20 5Z',
+    'M20 5V65',
+    'M7 20C7 10 13 5 20 5S33 11 33 20C33 32 7 48 7 65H33',
+    'M8 5H32L18 29C28 29 34 36 34 46S28 65 20 65 7 60 6 52',
+    'M27 65V5L6 47H35',
+    'M31 5H11L8 32C12 28 16 27 20 27 28 27 34 34 34 46S28 65 20 65 8 61 6 53',
+    'M28 5C16 16 6 30 6 46 6 58 12 65 20 65S34 58 34 46 28 28 20 28 7 36 6 46',
+    'M6 5H34L16 65',
+    'M20 5C13 5 8 11 8 18S13 32 20 32 32 26 32 18 27 5 20 5ZM20 32C12 32 6 39 6 48S12 65 20 65 34 57 34 48 28 32 20 32Z',
+    'M12 65C24 54 34 40 34 24 34 12 28 5 20 5S6 12 6 24 12 42 20 42 33 34 34 24'
+  ];
+  const NS = 'http://www.w3.org/2000/svg';
+  const clock = document.getElementById('clock');
+  const themes = document.getElementById('themes');
+
+  const path = (className, d) => {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('class', className);
+    p.setAttribute('d', d);
+    return p;
+  };
+
+  const lit = Array.from({ length: 6 }, () => {
+    const tube = document.createElement('div');
+    tube.className = 'tube';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 40 70');
+    const on = path('on', DIGITS[0]);
+    svg.append(path('off', DIGITS[8] + DIGITS[4] + DIGITS[7]), on);
+    tube.append(svg);
+    clock.append(tube);
+    return on;
+  });
+
+  const tick = () => {
+    const now = new Date();
+    const time = [now.getHours(), now.getMinutes(), now.getSeconds()]
+      .map(n => String(n).padStart(2, '0')).join('');
+    lit.forEach((p, i) => p.setAttribute('d', DIGITS[time[i]]));
+    setTimeout(tick, 1000 - now.getMilliseconds());
+  };
+  tick();
+
+  themes.hidden = false;
+  const apply = () => { clock.dataset.theme = themes.querySelector(':checked').value; };
+  themes.addEventListener('change', apply);
+  apply();
+})();
