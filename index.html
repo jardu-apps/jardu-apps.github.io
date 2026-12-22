@@ -72,24 +72,55 @@
 
     <section class="room nixie" id="nixie-clock" aria-labelledby="nixie-title">
       <div class="wrap">
-        <div class="clock" data-theme="classic" id="clock" role="img" aria-label="Nixie tube clock showing your local time"></div>
+        <div class="stage" id="clock" role="img" aria-label="Nixie tube clock from the app, standing on a table in a dim living room and showing your local time">
+          <img class="clock-room" src="assets/img/nixie-room.webp" alt="" width="1536" height="1024">
+          <div class="dim"></div>
+          <div class="light wall"></div>
+          <div class="light spill"></div>
+          <div class="fade"></div>
+        </div>
+        <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs id="clock-defs">
+            <filter id="cathode" color-interpolation-filters="sRGB"><feColorMatrix id="cathode-m" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter>
+            <filter id="room-tint" color-interpolation-filters="sRGB"><feColorMatrix id="room-m" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter>
+          </defs>
+        </svg>
         <fieldset class="themes" id="themes" hidden>
           <legend>This clock runs on your local time. Try the app’s themes:</legend>
           <label><input type="radio" name="theme" value="classic" checked><span>Classic Nixie</span></label>
-          <label><input type="radio" name="theme" value="blue"><span>Cyber Blue</span></label>
-          <label><input type="radio" name="theme" value="green"><span>Matrix Green</span></label>
-          <label><input type="radio" name="theme" value="purple"><span>Neon Purple</span></label>
+          <label><input type="radio" name="theme" value="teal"><span>VFD Teal</span></label>
           <label><input type="radio" name="theme" value="mono"><span>Mono Retro</span></label>
+          <label><input type="radio" name="theme" value="custom"><span>Custom Color</span></label>
+        </fieldset>
+        <fieldset class="palette" id="palette" hidden>
+          <legend>Pick a glow colour</legend>
+          <label><input type="radio" name="glow" value="#ff8a00" aria-label="Amber"><span></span></label>
+          <label><input type="radio" name="glow" value="#ff5a1f" aria-label="Orange red"><span></span></label>
+          <label><input type="radio" name="glow" value="#ff3b3b" aria-label="Red"><span></span></label>
+          <label><input type="radio" name="glow" value="#ff4f9a" aria-label="Pink"><span></span></label>
+          <label><input type="radio" name="glow" value="#e65bff" aria-label="Magenta"><span></span></label>
+          <label><input type="radio" name="glow" value="#9c7bff" aria-label="Violet"><span></span></label>
+          <label><input type="radio" name="glow" value="#5b8cff" aria-label="Blue"><span></span></label>
+          <label><input type="radio" name="glow" value="#35c8ff" checked aria-label="Cyan"><span></span></label>
+          <label><input type="radio" name="glow" value="#3fe0c8" aria-label="Teal"><span></span></label>
+          <label><input type="radio" name="glow" value="#4dff75" aria-label="Green"><span></span></label>
+          <label><input type="radio" name="glow" value="#b8ff3a" aria-label="Lime"><span></span></label>
+          <label><input type="radio" name="glow" value="#ffd23f" aria-label="Yellow"><span></span></label>
+          <label><input type="radio" name="glow" value="#ffb347" aria-label="Gold"><span></span></label>
+          <label><input type="radio" name="glow" value="#ffe0b0" aria-label="Warm white"><span></span></label>
+          <label><input type="radio" name="glow" value="#e8f0ff" aria-label="Cool white"><span></span></label>
+          <label><input type="radio" name="glow" value="#d6b48a" aria-label="Champagne"><span></span></label>
         </fieldset>
         <div class="split">
           <div class="copy">
             <h2 id="nixie-title">Nixie Clock &amp; Music</h2>
-            <p class="lead">A glowing vintage tube clock, paired with a player for the music stored on your device.</p>
+            <p class="lead">A glowing vintage tube clock, paired with a music player for your phone, SD card and home network.</p>
             <ul class="facts">
               <li>Plays MP3, WAV, AAC and FLAC from your phone or SD card</li>
-              <li>Internet radio</li>
+              <li>Streams your library straight from a home NAS or shared folder (SMB)</li>
+              <li>Internet radio and a local weather forecast</li>
+              <li>Classic, Bronze and Steel skins with tube colours to match your room</li>
               <li>Full-screen clock for a desk or nightstand</li>
-              <li>Planned next: music from your home network</li>
             </ul>
             <p class="fine">For Android. In development.</p>
           </div>

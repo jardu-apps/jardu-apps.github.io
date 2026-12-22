@@ -72,20 +72,33 @@ nav a:hover,.base a:hover,.quiet:hover{text-decoration:underline}
 .worlds{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;margin-top:clamp(2.5rem,5vw,4rem);font-weight:500}
 .worlds img{width:100%;border-radius:10px;margin-bottom:.5rem}
 
-/* Live clock */
-.clock{--on:#ff7a2e;--glow:#ff4a00;display:flex;justify-content:center;gap:clamp(.15rem,.7vw,.6rem);position:relative;padding-bottom:clamp(14px,3vw,36px);max-width:1040px;margin-inline:auto}
-.clock[data-theme=blue]{--on:#7fd0ff;--glow:#0a84ff}
-.clock[data-theme=green]{--on:#7dff6b;--glow:#12c912}
-.clock[data-theme=purple]{--on:#f39bff;--glow:#c21bff}
-.clock[data-theme=mono]{--on:#fff6ea;--glow:#a89c8f}
-.clock::after{content:"";position:absolute;inset:auto 0 0;height:clamp(16px,3.2vw,40px);border-radius:6px;background:linear-gradient(#3a2c25,#1f1511 45%,#120a07);box-shadow:0 3px 0 var(--on),0 16px 44px var(--glow)}
-.tube{flex:1 1 0;min-width:0;aspect-ratio:10/19;border-radius:50% 50% 8% 8%/27% 27% 4% 4%;border:1px solid #ffffff40;border-bottom:0;position:relative;
-  background:linear-gradient(90deg,#ffffff30,#ffffff05 16% 80%,#ffffff22),radial-gradient(ellipse at 50% 58%,color-mix(in srgb,var(--glow) 42%,transparent),transparent 72%)}
-.tube:nth-child(2n):not(:nth-last-child(1)){margin-right:clamp(.5rem,3vw,2.6rem)}
-.tube::after{content:"";position:absolute;inset:auto 0 0;height:13%;background:linear-gradient(90deg,#0c0604,#4a3930 30%,#1a100c 70%,#0c0604)}
-.tube svg{position:absolute;left:19%;top:21%;width:62%;height:62%;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tube .off{stroke:#fff;opacity:.05;stroke-width:1}
-.tube .on{stroke:var(--on);stroke-width:2.8;filter:drop-shadow(0 0 2px var(--glow)) drop-shadow(0 0 9px var(--glow))}
+/* Live clock: the app's own image layers (NixieGeometries.V2), positioned by script.js */
+.stage{--c:#ff8a00;position:relative;max-width:960px;margin-inline:auto;aspect-ratio:1/.78;overflow:hidden;isolation:isolate;color:var(--c)}
+.stage>*{position:absolute}
+.stage .clock-room{inset:0;width:100%;height:100%;object-fit:cover;object-position:32.5% 70%}
+.stage.recolor .clock-room{filter:url(#room-tint)}
+.stage .dim{inset:0;background:#00000038}
+.stage .light{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) var(--a),transparent),color-mix(in srgb,var(--c) calc(var(--a)*.45),transparent) 45%,transparent);mix-blend-mode:plus-lighter}
+.stage .wall{--a:26%}
+.stage .spill{--a:34%}
+.stage .fade{inset:0;background:
+  linear-gradient(var(--soot),#150b07d9 7%,#150b0700 26%,#150b0700 80%,var(--soot)),
+  linear-gradient(90deg,var(--soot),#150b0700 7%,#150b0700 93%,var(--soot))}
+.clock-box{inset:0;opacity:0;transition:opacity .5s ease-out}
+.stage.ready .clock-box{opacity:1}
+.clock-box>*{position:absolute;display:block;max-width:none}
+.clock-box .layer{overflow:visible}
+.clock-box .plus{mix-blend-mode:plus-lighter}
+.tint{background:var(--c);-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+.tint.under{--m:url(assets/img/nixie-under.webp);opacity:.75}
+.tint.floor{--m:url(assets/img/nixie-floor.webp);opacity:.55}
+.tube>*{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.tint.halo{--m:url(assets/img/nixie-halo.webp);opacity:.55}
+.tube .digit{opacity:0;transition:opacity .11s ease-out}
+.tube .digit.on{opacity:1;transition-duration:.14s}
+.stage.recolor .digit{filter:url(#cathode)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.tube .digit,.clock-box{transition:none}}
 .themes{border:0;padding:0;margin:clamp(3rem,6vw,4.5rem) auto clamp(4rem,8vw,7rem);display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;min-width:0}
 .themes[hidden]{display:none}
 .themes legend{width:100%;text-align:center;padding:0 0 1rem}
@@ -95,6 +108,16 @@ nav a:hover,.base a:hover,.quiet:hover{text-decoration:underline}
 .themes span:hover{border-color:#fbe9dc}
 .themes input:checked+span{background:#fbe9dc;color:var(--soot)}
 .themes input:focus-visible+span{outline:3px solid #fbe9dc;outline-offset:3px}
+.themes:has(+.palette:not([hidden])){margin-bottom:1.5rem}
+.palette{border:0;padding:0;margin:0 auto clamp(4rem,8vw,7rem);display:flex;flex-wrap:wrap;justify-content:center;gap:.55rem;max-width:30rem;min-width:0}
+.palette[hidden]{display:none}
+.palette legend{width:100%;text-align:center;padding:0 0 .9rem;opacity:.8}
+.palette label{position:relative;cursor:pointer}
+.palette input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.palette span{display:block;width:2rem;height:2rem;border-radius:50%;border:2px solid #fbe9dc33;box-shadow:inset 0 0 0 2px var(--soot)}
+.palette span:hover{border-color:#fbe9dcaa}
+.palette input:checked+span{border-color:#fbe9dc}
+.palette input:focus-visible+span{outline:3px solid #fbe9dc;outline-offset:3px}
 
 /* About and contact */
 .about{padding-block:clamp(4rem,9vw,8rem)}
