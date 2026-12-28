@@ -57,7 +57,7 @@ nav a:hover,.base a:hover,.quiet:hover{text-decoration:underline}
 .screens{display:grid;align-items:center;gap:clamp(.6rem,1.6vw,1.2rem)}
 .screens.three{grid-template-columns:1fr 1.14fr 1fr}
 .screens.two{grid-template-columns:1.28fr 1fr;max-width:600px;justify-self:end}
-.screens.duo{grid-template-columns:44fr 160fr;align-items:end}
+.screens.duo{grid-template-columns:160fr 44fr;align-items:end}
 .screens img{width:100%;border-radius:clamp(12px,1.9vw,22px)}
 
 .flappy{background:var(--violet);color:#fff;--rule:#ffffff38}
